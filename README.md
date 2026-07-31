@@ -1,6 +1,10 @@
 # Arena OJ
 
-##**无偿**技术支持：QQ17772177
+## **无偿**技术支持：QQ17772177
+
+# 关于默认管理员账户：
+运行```npm run setup-admin ```,用户Archer 默认密码admin123
+
 <img width="1590" height="768" alt="image" src="https://github.com/user-attachments/assets/0e035f53-e42d-4b75-b283-63aa4fbbf982" />
 
 <img width="1594" height="776" alt="image" src="https://github.com/user-attachments/assets/79f2c2fa-1d42-4830-ae02-e52de1763207" />
