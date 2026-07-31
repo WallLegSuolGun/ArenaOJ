@@ -65,3 +65,5 @@
 ## 快速开始
 
 ```bash
+curl -fsSL https://arena-desploy.oss-cn-beijing.aliyuncs.com/quickstart.sh | sudo bash
+```
