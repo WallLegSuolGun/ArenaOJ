@@ -1,0 +1,447 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ 全局基础样式 ============ */
+:root {
+  color-scheme: dark;
+  --font-display: "Space Mono", "JetBrains Mono", monospace;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #0A0E14;
+  color: #E6EDF3;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0E14;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(191, 255, 0, 0.15);
+  border-radius: 0;
+  border: 1px solid rgba(191, 255, 0, 0.3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(191, 255, 0, 0.4);
+}
+
+::selection {
+  background: rgba(191, 255, 0, 0.3);
+  color: #fff;
+}
+
+/* ============ 通用工具类 ============ */
+@layer components {
+  .glass {
+    @apply bg-ink-elevated/60 backdrop-blur-xl border border-white/5;
+  }
+
+  .glass-strong {
+    @apply bg-ink-panel/80 backdrop-blur-2xl border border-white/10;
+  }
+
+  .panel {
+    @apply bg-ink-elevated border border-ink-border;
+  }
+
+  .hairline {
+    @apply border border-white/5;
+  }
+
+  .text-glow-lime {
+    text-shadow: 0 0 20px rgba(191, 255, 0, 0.6), 0 0 40px rgba(191, 255, 0, 0.3);
+  }
+
+  .text-glow-magenta {
+    text-shadow: 0 0 20px rgba(255, 46, 136, 0.6), 0 0 40px rgba(255, 46, 136, 0.3);
+  }
+
+  .divider-x {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent;
+  }
+
+  .divider-y {
+    @apply w-px h-full bg-gradient-to-b from-transparent via-white/10 to-transparent;
+  }
+
+  .tag-chip {
+    @apply inline-flex items-center px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider border border-white/10 bg-white/5 text-bone-muted hover:border-lime/40 hover:text-lime transition-colors;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-5 py-2.5 font-mono text-sm font-bold uppercase tracking-wider text-ink-base bg-lime hover:bg-lime-glow transition-all duration-200 hover:shadow-glow-lime active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 px-5 py-2.5 font-mono text-sm font-bold uppercase tracking-wider text-bone border border-white/10 hover:border-lime/50 hover:text-lime hover:bg-lime/5 transition-all duration-200 active:scale-[0.98];
+  }
+
+  .btn-danger {
+    @apply relative inline-flex items-center justify-center gap-2 px-5 py-2.5 font-mono text-sm font-bold uppercase tracking-wider text-bone border border-magenta/40 hover:bg-magenta/10 hover:text-magenta hover:border-magenta transition-all duration-200 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full bg-ink-base border border-ink-border px-4 py-3 font-mono text-sm text-bone placeholder:text-bone-faint focus:outline-none focus:border-lime/60 focus:shadow-glow-sm-lime transition-all duration-200;
+  }
+
+  .section-title {
+    @apply font-display text-xs uppercase tracking-ultra-wide text-bone-muted flex items-center gap-3;
+  }
+
+  .section-title::before {
+    content: "▸";
+    @apply text-lime text-base;
+  }
+}
+
+/* ============ 全局动效 ============ */
+@layer utilities {
+  .animate-marquee {
+    animation: marquee-x 30s linear infinite;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-stroke-lime {
+    -webkit-text-stroke: 1px rgba(191, 255, 0, 0.6);
+    color: transparent;
+  }
+
+  .text-stroke-bone {
+    -webkit-text-stroke: 1px rgba(230, 237, 243, 0.3);
+    color: transparent;
+  }
+
+  .bg-radial-glow {
+    background: radial-gradient(circle at 50% 0%, rgba(191, 255, 0, 0.15) 0%, transparent 50%);
+  }
+
+  .clip-corner {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .clip-arrow {
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%, 8px 50%);
+  }
+}
+
+/* ============ Monaco 容器 ============ */
+.monaco-container .monaco-editor,
+.monaco-container .monaco-editor .overflow-guard {
+  background-color: #0A0E14 !important;
+}
+
+.monaco-container .monaco-editor .margin {
+  background-color: #0A0E14 !important;
+}
+
+/* ============ 噪点叠加层 ============ */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ 扫描线 ============ */
+.scanline-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.06) 3px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+}
+
+/* ============ 全局网格背景 ============ */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(191, 255, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(191, 255, 0, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid-drift 60s linear infinite;
+}
+
+.grid-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(191, 255, 0, 0.08), transparent 60%),
+              radial-gradient(ellipse at 100% 100%, rgba(255, 46, 136, 0.05), transparent 60%);
+}
+
+@keyframes grid-drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+
+/* ============ 闪烁光标 ============ */
+.terminal-cursor::after {
+  content: "▋";
+  display: inline-block;
+  margin-left: 0.2em;
+  color: #BFFF00;
+  animation: blink-cursor 1s steps(2) infinite;
+}
+
+@keyframes blink-cursor {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+/* ============ Framer Motion 路由过渡 ============ */
+.page-transition {
+  position: relative;
+  z-index: 10;
+}
+
+/* ============ Markdown 渲染样式 ============ */
+.markdown-body {
+  font-family: var(--font-body);
+  color: #E6EDF3;
+  line-height: 1.7;
+  word-wrap: break-word;
+}
+
+.markdown-body > :first-child {
+  margin-top: 0;
+}
+
+.markdown-body > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #BFFF00;
+  margin: 1.5em 0 0.6em;
+  line-height: 1.3;
+}
+
+.markdown-body h1 {
+  font-size: 1.6em;
+  border-bottom: 1px solid rgba(191, 255, 0, 0.2);
+  padding-bottom: 0.3em;
+}
+
+.markdown-body h2 {
+  font-size: 1.4em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 0.3em;
+}
+
+.markdown-body h3 { font-size: 1.2em; }
+.markdown-body h4 { font-size: 1.05em; color: #00D9FF; }
+.markdown-body h5 { font-size: 0.95em; color: #00D9FF; }
+.markdown-body h6 { font-size: 0.9em; color: #BFFF00; opacity: 0.8; }
+
+.markdown-body p {
+  margin: 0.8em 0;
+}
+
+.markdown-body a {
+  color: #00D9FF;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(0, 217, 255, 0.4);
+  transition: all 0.15s;
+}
+
+.markdown-body a:hover {
+  color: #BFFF00;
+  border-bottom-color: rgba(191, 255, 0, 0.6);
+}
+
+.markdown-body strong {
+  color: #BFFF00;
+  font-weight: 700;
+}
+
+.markdown-body em {
+  color: #FF8A3D;
+  font-style: italic;
+}
+
+.markdown-body del {
+  color: #6B7280;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0.8em 0;
+  padding-left: 1.8em;
+}
+
+.markdown-body ul {
+  list-style: none;
+}
+
+.markdown-body ul > li {
+  position: relative;
+}
+
+.markdown-body ul > li::before {
+  content: "▸";
+  position: absolute;
+  left: -1.2em;
+  color: #BFFF00;
+}
+
+.markdown-body ol {
+  list-style: decimal;
+}
+
+.markdown-body ol > li::marker {
+  color: #BFFF00;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.markdown-body li {
+  margin: 0.3em 0;
+}
+
+.markdown-body li > ul,
+.markdown-body li > ol {
+  margin: 0.3em 0;
+}
+
+.markdown-body blockquote {
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  border-left: 3px solid #FF2E88;
+  background: rgba(255, 46, 136, 0.05);
+  color: #E6EDF3;
+}
+
+.markdown-body blockquote > :first-child {
+  margin-top: 0;
+}
+
+.markdown-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.15em 0.4em;
+  background: rgba(191, 255, 0, 0.08);
+  border: 1px solid rgba(191, 255, 0, 0.2);
+  color: #BFFF00;
+  border-radius: 2px;
+}
+
+.markdown-body pre {
+  margin: 1em 0;
+  padding: 1em 1.2em;
+  background: #0A0E14;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #BFFF00;
+  border-radius: 2px;
+  overflow-x: auto;
+}
+
+.markdown-body pre code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #E6EDF3;
+  border-radius: 0;
+  line-height: 1.6;
+}
+
+.markdown-body hr {
+  margin: 1.5em 0;
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(191, 255, 0, 0.3), transparent);
+}
+
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  margin: 0.8em 0;
+}
+
+.markdown-body table {
+  width: 100%;
+  margin: 1em 0;
+  border-collapse: collapse;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.markdown-body th,
+.markdown-body td {
+  padding: 0.5em 0.8em;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.markdown-body th {
+  background: rgba(191, 255, 0, 0.05);
+  color: #BFFF00;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.markdown-body tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.markdown-body input[type="checkbox"] {
+  margin-right: 0.4em;
+  accent-color: #BFFF00;
+}

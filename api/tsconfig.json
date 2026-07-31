@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "strict": false,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "baseUrl": "./",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "noEmitOnError": false,
+    "jsx": "preserve",
+    "paths": {
+      "@shared/*": ["../shared/*"],
+      "@/*": ["../src/*"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["src/seed.ts", "src/clear.ts", "src/migrate.ts", "src/setup-admin.ts"]
+}

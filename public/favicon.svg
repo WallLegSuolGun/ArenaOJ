@@ -1,0 +1,55 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 深色切角背景渐变 -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A0B0D"/>
+      <stop offset="1" stop-color="#1A1F26"/>
+    </linearGradient>
+    <!-- Lime 主色渐变（C 弧线） -->
+    <linearGradient id="limeGrad" x1="8" y1="12" x2="56" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5FFBAD"/>
+      <stop offset="0.5" stop-color="#32F08C"/>
+      <stop offset="1" stop-color="#1FA864"/>
+    </linearGradient>
+    <!-- Magenta 强调色渐变（斜杠） -->
+    <linearGradient id="magentaGrad" x1="24" y1="22" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF6699"/>
+      <stop offset="1" stop-color="#FF3366"/>
+    </linearGradient>
+    <!-- 发光滤镜 -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="0.9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 切角背景（右上 + 左下，与项目 clip-corner 一致） -->
+  <path d="M0 0 L56 0 L64 8 L64 64 L8 64 L0 56 Z" fill="url(#bgGrad)"/>
+
+  <!-- 外部切角亮线 -->
+  <path d="M0.5 0.5 L55.79 0.5 L63.5 8 L63.5 63.5 L8 63.5 L0.5 55.79 Z"
+        fill="none" stroke="#32F08C" stroke-opacity="0.5" stroke-width="1"/>
+
+  <!-- 内部细线边框（增加层次） -->
+  <path d="M4 4 L52 4 L60 12 L60 60 L12 60 L4 52 Z"
+        fill="none" stroke="#32F08C" stroke-opacity="0.15" stroke-width="0.5"/>
+
+  <!-- 主体：C 字母弧线（开口朝右，lime 渐变） -->
+  <g filter="url(#glow)">
+    <path d="M 48 18 A 16 16 0 1 0 48 46"
+          stroke="url(#limeGrad)" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- 中心斜杠 /（形成 </> 代码意象，magenta 渐变） -->
+  <g filter="url(#glow)">
+    <path d="M 38 22 L 24 42"
+          stroke="url(#magentaGrad)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- 右下角闪烁光标点（终端风格） -->
+  <rect x="52" y="52" width="6" height="6" fill="#FF3366"/>
+  <rect x="52.6" y="52.6" width="4.8" height="4.8" fill="#FF6699"/>
+</svg>
